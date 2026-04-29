@@ -49,19 +49,10 @@ const allowedOrigins = [process.env.CUSTOMER_ORIGIN, process.env.ADMIN_ORIGIN];
 
 server.use(
   cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        console.error(
-          `🚨 CORS BLOCKED: Origin ${origin} is not in allowedOrigins list!`,
-        );
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
+    origin: true, // Allow all origins and reflect the requesting origin dynamically
     credentials: true,
     exposedHeaders: ["X-Total-Count"],
-    methods: ["GET", "POST", "PATCH", "DELETE", "PUT"],
+    methods: ["GET", "POST", "PATCH", "DELETE", "PUT", "OPTIONS"],
   }),
 );
 
@@ -76,20 +67,7 @@ server.use((req, res, next) => {
   next();
 });
 
-server.use(
-  cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
-      }
-    },
-    credentials: true,
-    exposedHeaders: ["X-Total-Count"],
-    methods: ["GET", "POST", "PATCH", "DELETE", "PUT"],
-  })
-);
+// Removed redundant CORS block
 
 // 🌟 OPTIMIZATION 2: Security & Performance
 server.use(helmet()); // Protects against XSS, Clickjacking, and sniffs

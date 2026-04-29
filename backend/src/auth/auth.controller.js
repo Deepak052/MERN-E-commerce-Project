@@ -21,12 +21,13 @@ exports.signup = async (req, res) => {
     const secureInfo = sanitizeUser(createdUser);
     const token = generateToken({ ...secureInfo, role: "Customer" });
 
+    const isProd = process.env.NODE_ENV === "production" || process.env.PRODUCTION === "true";
     res.cookie("userToken", token, {
-      sameSite: process.env.PRODUCTION === "true" ? "None" : "Lax",
+      sameSite: isProd ? "None" : "Lax",
       maxAge:
         parseInt(process.env.COOKIE_EXPIRATION_DAYS || 7) * 24 * 60 * 60 * 1000,
       httpOnly: true,
-      secure: process.env.PRODUCTION === "true",
+      secure: isProd,
     });
 
     console.log("🟢 [USER SIGNUP] Success. Cookie 'userToken' set.");
@@ -60,7 +61,7 @@ exports.login = async (req, res) => {
     const token = generateToken({ ...secureInfo, role: "Customer" });
 
     // 🚨 DEBUG LOGS: Check what Render is actually evaluating
-    const isProd = process.env.PRODUCTION === "true";
+    const isProd = process.env.NODE_ENV === "production" || process.env.PRODUCTION === "true";
     console.log(
       "🛠️ DEBUG: process.env.PRODUCTION is literally:",
       process.env.PRODUCTION,
@@ -218,11 +219,12 @@ exports.resetPassword = async (req, res) => {
 
 exports.logout = async (req, res) => {
   try {
+    const isProd = process.env.NODE_ENV === "production" || process.env.PRODUCTION === "true";
     res.cookie("userToken", "", {
       maxAge: 0,
-      sameSite: process.env.PRODUCTION === "true" ? "None" : "Lax",
+      sameSite: isProd ? "None" : "Lax",
       httpOnly: true,
-      secure: process.env.PRODUCTION === "true",
+      secure: isProd,
     });
     console.log("🟡 [USER LOGOUT] Success. Cookie 'userToken' cleared.");
     res.status(200).json({ message: "Logout successful" });
