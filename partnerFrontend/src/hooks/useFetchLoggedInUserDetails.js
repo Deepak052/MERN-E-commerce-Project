@@ -3,10 +3,10 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   selectLoggedInAdmin,
   logoutAsync,
-} from "../features/auth/slice/AuthSlice";
-import { fetchAllCategoriesAsync } from "../features/categories/slice/CategoriesSlice";
-import { fetchAllBrandsAsync } from "../features/brands/slice/BrandSlice";
-import { fetchLoggedInUserByIdAsync } from "../features/customers/slice/UserSlice";
+} from "@/store/";
+import { fetchAllCategoriesAsync } from "@/store/";
+import { fetchAllBrandsAsync } from "@/store/";
+import { fetchLoggedInUserByIdAsync } from "@/store/";
 
 export const useFetchLoggedInUserDetails = () => {
   const loggedInUser = useSelector(selectLoggedInAdmin);

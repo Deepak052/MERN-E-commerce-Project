@@ -1,12 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
-import AuthReducer from "../features/auth/slice/AuthSlice";
-import ProductReducer from "../features/products/slice/ProductSlice";
-import BrandReducer from "../features/brands/slice/BrandSlice";
-import CategoryReducer from "../features/categories/slice/CategoriesSlice";
-import OrderReducer from "../features/order/slice/OrderSlice"
-import UserReducer from "../features/customers/slice/UserSlice";
-import BannerReducer from "../features/banners/slice/BannerSlice";
-import DashboardReducer from "../features/dashboard/slice/DashboardSlice";
+import AuthReducer from "@/store/";
+import ProductReducer from "@/store/";
+import BrandReducer from "@/store/";
+import CategoryReducer from "@/store/";
+import OrderReducer from "@/store/"
+import UserReducer from "@/store/";
+import BannerReducer from "@/store/";
+import DashboardReducer from "@/store/";
 
 // ❌ Removed CartSlice, WishlistSlice, AddressSlice, ReviewSlice
 

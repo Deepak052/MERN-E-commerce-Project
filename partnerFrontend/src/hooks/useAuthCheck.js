@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { checkAuthAsync } from '../features/auth/slice/AuthSlice'
+import { checkAuthAsync } from '@/store/'
 import { useDispatch } from 'react-redux'
 
 export const useAuthCheck = () => {

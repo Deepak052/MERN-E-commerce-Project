@@ -1,125 +1,105 @@
 import { createTheme } from "@mui/material/styles";
 
-// 1. ADD THIS: Export the UI object so your components can use it
 export const UI = {
-  bg: "#f4f5f7",
-  cardBg: "#ffffff",
-  primary: "#6366f1", // The Indigo color used in the sidebar
-  textMain: "#111827",
-  textSecondary: "#6b7280",
-  textMuted: "#9ca3af",
-  border: "1px solid #e5e7eb",
-  shadow: "0 1px 3px 0 rgb(0 0 0 / 0.1)",
-  radius: 3,
+  bg: "#F8FAFC", // Light slate background
+  cardBg: "#FFFFFF",
+  primary: "#4F46E5", // Indigo-600
+  primaryHover: "#4338CA", // Indigo-700
+  secondary: "#10B981", // Emerald-500
+  textMain: "#0F172A", // Slate-900
+  textSecondary: "#475569", // Slate-600
+  textMuted: "#94A3B8", // Slate-400
+  border: "1px solid #E2E8F0", // Slate-200
+  shadow: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)", // Professional soft shadow
+  softShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+  radius: 8, // Rounded corners
 };
 
-// 2. Keep your existing MUI theme
 export const theme = createTheme({
   palette: {
     primary: {
-      main: "#000000",
-      light: "#ffffff",
-      dark: "#DB4444",
-      customBlack: "#191919",
+      main: UI.primary,
+      light: "#818CF8",
+      dark: UI.primaryHover,
+      contrastText: "#fff",
     },
     secondary: {
-      main: "#f5f5f5",
+      main: UI.secondary,
+      contrastText: "#fff",
     },
+    background: {
+      default: UI.bg,
+      paper: UI.cardBg,
+    },
+    text: {
+      primary: UI.textMain,
+      secondary: UI.textSecondary,
+    },
+    divider: "#E2E8F0",
   },
-
-  breakpoints: {
-    values: {
-      xs: 0,
-      sm: 600,
-      md: 900,
-      lg: 1200,
-      xl: 1536,
-    },
+  shape: {
+    borderRadius: UI.radius,
   },
   typography: {
-    fontFamily: "Poppins, sans-serif",
-    h1: {
-      fontSize: "6rem",
-      "@media (max-width:960px)": {
-        fontSize: "5rem",
-      },
-      "@media (max-width:600px)": {
-        fontSize: "4rem",
-      },
-      "@media (max-width:414px)": {
-        fontSize: "2.5rem",
-      },
-    },
-    h2: {
-      fontSize: "3.75rem",
-      "@media (max-width:960px)": {
-        fontSize: "3rem",
-      },
-      "@media (max-width:662px)": {
-        fontSize: "2.3rem",
-      },
-      "@media (max-width:414px)": {
-        fontSize: "2.2rem",
-      },
-    },
-    h3: {
-      fontSize: "3rem",
-      "@media (max-width:960px)": {
-        fontSize: "2.4rem",
-      },
-      "@media (max-width:662px)": {
-        fontSize: "2rem",
-      },
-      "@media (max-width:414px)": {
-        fontSize: "1.7rem",
+    fontFamily: "'Inter', 'Poppins', sans-serif",
+    h1: { fontSize: "2.5rem", fontWeight: 700, letterSpacing: "-0.02em" },
+    h2: { fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.01em" },
+    h3: { fontSize: "1.75rem", fontWeight: 600 },
+    h4: { fontSize: "1.5rem", fontWeight: 600 },
+    h5: { fontSize: "1.25rem", fontWeight: 600 },
+    h6: { fontSize: "1rem", fontWeight: 600 },
+    body1: { fontSize: "0.95rem", lineHeight: 1.5 },
+    body2: { fontSize: "0.875rem", lineHeight: 1.5 },
+    button: { textTransform: "none", fontWeight: 600 },
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: "8px",
+          padding: "8px 16px",
+          boxShadow: "none",
+          "&:hover": {
+            boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+          },
+        },
       },
     },
-    h4: {
-      fontSize: "2.125rem",
-      "@media (max-width:960px)": {
-        fontSize: "1.5rem",
-      },
-      "@media (max-width:600px)": {
-        fontSize: "1.25rem",
-      },
-    },
-    h5: {
-      fontSize: "1.5rem",
-      "@media (max-width:960px)": {
-        fontSize: "1.25rem",
-      },
-      "@media (max-width:600px)": {
-        fontSize: "1.1rem",
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: "12px",
+          boxShadow: UI.softShadow,
+          border: UI.border,
+        },
       },
     },
-    h6: {
-      fontSize: "1.25rem",
-      "@media (max-width:960px)": {
-        fontSize: "1.1rem",
-      },
-      "@media (max-width:600px)": {
-        fontSize: "1rem",
-      },
-    },
-    body1: {
-      fontSize: "1rem",
-      "@media (max-width:960px)": {
-        fontSize: "1rem",
-      },
-      "@media (max-width:600px)": {
-        fontSize: ".9rem",
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: "none",
+        },
+        elevation1: {
+          boxShadow: UI.softShadow,
+        },
       },
     },
-    body2: {
-      fontSize: "1rem",
-      "@media (max-width:960px)": {
-        fontSize: "1rem",
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "8px",
+          },
+        },
       },
-      "@media (max-width:600px)": {
-        fontSize: "1rem",
-      },
-      "@media (max-width:480px)": {
-        fontSize: ".97rem",
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        head: {
+          fontWeight: 600,
+          color: UI.textSecondary,
+          backgroundColor: "#F8FAFC",
+        },
       },
     },
   },
