@@ -16,11 +16,12 @@ const sendTokenResponse = async (user, userType, status, req, res, extraJson = {
     req.headers['user-agent'] || ''
   );
 
-  // Set HttpOnly cookie for refresh token security
+  // Set HttpOnly cookie for refresh token security (cross-site safe in production)
+  const isProd = process.env.NODE_ENV === 'production';
   res.cookie('refreshToken', refreshToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   });
 
@@ -153,6 +154,15 @@ export const refresh = asyncHandler(async (req, res) => {
   }
 });
 
+const getCookieOptions = () => {
+  const isProd = process.env.NODE_ENV === 'production';
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+  };
+};
+
 // @desc    Revoke current refresh session (Sign out)
 // @route   POST /api/v1/auth/logout
 // @access  Public
@@ -163,7 +173,7 @@ export const logout = asyncHandler(async (req, res) => {
     await TokenService.revokeSession(token);
   }
 
-  res.clearCookie('refreshToken');
+  res.clearCookie('refreshToken', getCookieOptions());
   res.json({ success: true, message: 'Session logged out successfully.' });
 });
 
@@ -172,7 +182,7 @@ export const logout = asyncHandler(async (req, res) => {
 // @access  Private
 export const logoutAll = asyncHandler(async (req, res) => {
   await TokenService.revokeAllUserSessions(req.user._id);
-  res.clearCookie('refreshToken');
+  res.clearCookie('refreshToken', getCookieOptions());
   res.json({ success: true, message: 'All active sessions and devices logged out successfully.' });
 });
 

@@ -1,12 +1,15 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1').replace(/\/+$/, '');
+const SERVER_ORIGIN = API_BASE_URL.replace(/\/api(\/v\d+)?$/, '');
+
 // Fetch the combined homepage layout (Banners + Categories)
 export const fetchHomeLayout = createAsyncThunk(
   'layout/fetchHome',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get('http://localhost:5000/api/layout/home');
+      const response = await axios.get(`${SERVER_ORIGIN}/api/layout/home`);
       return response.data;
     } catch (error) {
       return rejectWithValue(

@@ -5,6 +5,8 @@ import { FiMail, FiLock, FiLogOut } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { login, clearError } from '../../redux/authSlice';
 
+const PARTNER_URL = (import.meta.env.VITE_PARTNER_URL || 'http://localhost:5174').replace(/\/+$/, '');
+
 const CustomerLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -102,7 +104,7 @@ const CustomerLogin = () => {
         </div>
 
         <div className="mt-4 text-center">
-          <a href="http://localhost:5174/login" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">Partner / Admin Console</a>
+          <a href={`${PARTNER_URL}/login`} className="text-xs text-gray-500 hover:text-gray-400 transition-colors">Partner / Admin Console</a>
         </div>
       </div>
     </div>

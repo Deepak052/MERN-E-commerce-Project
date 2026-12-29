@@ -9,6 +9,8 @@ import { logout } from '../redux/authSlice';
 import { clearCart } from '../redux/cartSlice';
 import api from '../services/api';
 
+const PARTNER_URL = (import.meta.env.VITE_PARTNER_URL || 'http://localhost:5174').replace(/\/+$/, '');
+
 const Navbar = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -171,7 +173,7 @@ const Navbar = () => {
                     {/* Role-based Links pointing to external apps */}
                     {user.role === 'vendor' && (
                       <a
-                        href="http://localhost:5174/console"
+                        href={`${PARTNER_URL}/console`}
                         onClick={() => setIsDropdownOpen(false)}
                         className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3 transition-colors"
                       >
@@ -181,7 +183,7 @@ const Navbar = () => {
 
                     {(user.role === 'admin' || user.role === 'superadmin') && (
                       <a
-                        href="http://localhost:5174/console"
+                        href={`${PARTNER_URL}/console`}
                         onClick={() => setIsDropdownOpen(false)}
                         className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3 transition-colors"
                       >

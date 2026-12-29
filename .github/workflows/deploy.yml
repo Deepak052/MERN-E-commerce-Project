@@ -13,35 +13,52 @@ jobs:
       run:
         working-directory: ./backend
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Use Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
-        node-version: '18.x'
+        node-version: '22.x'
     - name: Install dependencies
       run: npm ci
-    # Add testing commands here: run: npm test
+    - name: Syntax check
+      run: node --check src/server.js
 
-  build_frontend:
+  build_frontend_store:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./frontend
+        working-directory: ./frontend-store
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Use Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
-        node-version: '18.x'
+        node-version: '22.x'
+    - name: Install dependencies
+      run: npm ci
+    - name: Build static assets
+      run: npm run build
+
+  build_frontend_partner:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend-partner
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22.x'
     - name: Install dependencies
       run: npm ci
     - name: Build static assets
       run: npm run build
 
   deploy:
-    needs: [build_backend, build_frontend]
+    needs: [build_backend, build_frontend_store, build_frontend_partner]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
     - name: Auto-Deployment Notification
-      run: echo "CI Checks passed. Assuming integration, Render/Vercel will trigger automatic deploys via repo listener webhooks."
+      run: echo "CI Checks passed. Render/Netlify will trigger automatic deploys via repo webhooks."

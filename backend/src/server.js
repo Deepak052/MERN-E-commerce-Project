@@ -35,15 +35,30 @@ app.use(cookieParser());
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Dynamic CORS configuration to allow storefront (5173) and partner console (5175)
-const allowedOrigins = ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'http://localhost:5176'];
+// Dynamic CORS configuration: allows localhost dev ports + env ALLOWED_ORIGINS / CLIENT_URL / PARTNER_URL
+const defaultOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:5175',
+  'http://localhost:5176',
+];
+const envOrigins = [
+  ...(process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : []),
+  process.env.CLIENT_URL,
+  process.env.PARTNER_URL,
+  process.env.FRONTEND_URL,
+]
+  .filter(Boolean)
+  .map((o) => o.trim().replace(/\/+$/, ''));
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.netlify.app')) {
         callback(null, true);
       } else {
-        callback(new Error('Blocked by CORS policy'));
+        callback(new Error(`Blocked by CORS policy: ${origin}`));
       }
     },
     credentials: true,
@@ -64,6 +79,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
 
 // Health checks
+app.get('/', (req, res) => res.json({ status: 'ok', service: 'ShopSphere API', timestamp: new Date() }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', timestamp: new Date() }));
 app.get('/api/v1/health', (req, res) => res.json({ status: 'ok', timestamp: new Date() }));
 
@@ -95,7 +111,7 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   await connectDB();
   await seedSuperadmin();
-  app.listen(PORT, () => console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`));
+  app.listen(PORT, '0.0.0.0', () => console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`));
 };
 
 startServer();

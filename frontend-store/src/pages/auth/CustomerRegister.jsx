@@ -6,6 +6,8 @@ import toast from 'react-hot-toast';
 import { customerRegister, clearError } from '../../redux/authSlice';
 import api from '../../services/api';
 
+const PARTNER_URL = (import.meta.env.VITE_PARTNER_URL || 'http://localhost:5174').replace(/\/+$/, '');
+
 const CustomerRegister = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -207,7 +209,7 @@ const CustomerRegister = () => {
           </p>
         </div>
         <div className="mt-4 text-center">
-          <a href="http://localhost:5174/login" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">Partner / Admin Console</a>
+          <a href={`${PARTNER_URL}/login`} className="text-xs text-gray-500 hover:text-gray-400 transition-colors">Partner / Admin Console</a>
         </div>
       </div>
     </div>

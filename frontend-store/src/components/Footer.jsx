@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { FiGithub, FiTwitter, FiInstagram } from 'react-icons/fi';
 
+const PARTNER_URL = (import.meta.env.VITE_PARTNER_URL || 'http://localhost:5174').replace(/\/+$/, '');
+
 const Footer = () => {
   return (
     <footer className="bg-gray-900 border-t border-gray-800 mt-auto">
@@ -33,7 +35,7 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Portals</h4>
             <ul className="space-y-3 flex flex-col">
               <Link to="/login" className="text-gray-400 hover:text-primary-400 transition-colors text-sm">Customer Login</Link>
-              <a href="http://localhost:5174/login" className="text-gray-400 hover:text-primary-400 transition-colors text-sm">Partner / Admin Console</a>
+              <a href={`${PARTNER_URL}/login`} className="text-gray-400 hover:text-primary-400 transition-colors text-sm">Partner / Admin Console</a>
             </ul>
           </div>
 
