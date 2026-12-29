@@ -63,7 +63,7 @@ const AdminProducts = ({ products, loading, handleDeleteProduct, handleUpdateFea
                     <img src={(typeof product.images?.[0] === 'string' ? product.images[0] : product.images?.[0]?.url) || 'https://via.placeholder.com/40'} alt="" className="w-10 h-10 rounded shadow-sm object-cover bg-gray-100 border border-gray-200" />
                     <span className="truncate max-w-[200px]">{product.title}</span>
                   </td>
-                  <td className="px-6 py-4 font-medium">${product.price.toFixed(2)}</td>
+                  <td className="px-6 py-4 font-medium">₹{product.price.toFixed(2)}</td>
                   <td className="px-6 py-4">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                       {product.category?.name || product.category}

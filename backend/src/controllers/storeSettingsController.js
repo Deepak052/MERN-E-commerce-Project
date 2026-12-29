@@ -20,6 +20,12 @@ export const getStoreSettings = asyncHandler(async (req, res) => {
     });
   }
 
+  // Enforce INR currency consistently
+  if (settings.currency !== 'INR') {
+    settings.currency = 'INR';
+    await settings.save();
+  }
+
   // Do NOT return the encrypted secret to the public/unauthorized view
   const responseData = settings.toObject();
   const hasEnvRazorpay = Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
@@ -84,7 +90,7 @@ export const updateStoreSettings = asyncHandler(async (req, res) => {
   }
 
   if (smsEnabled !== undefined) settings.smsEnabled = Boolean(smsEnabled);
-  if (currency) settings.currency = currency;
+  if (currency) settings.currency = 'INR';
   if (taxPercentage !== undefined) settings.taxPercentage = Number(taxPercentage);
   if (shippingFlatFee !== undefined) settings.shippingFlatFee = Number(shippingFlatFee);
 

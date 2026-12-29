@@ -129,6 +129,9 @@ const seedDemoData = async () => {
         taxPercentage: 18,
         shippingFlatFee: 99,
       });
+    } else if (settings.currency !== 'INR') {
+      settings.currency = 'INR';
+      await settings.save();
     }
     console.log('✅ Store settings ready.');
 

@@ -26,8 +26,8 @@ export const sendOrderConfirmationEmail = async ({ user, order }) => {
       <tr>
         <td style="padding:8px;border:1px solid #e5e7eb;">${item.name}</td>
         <td style="padding:8px;border:1px solid #e5e7eb;text-align:center;">${item.quantity}</td>
-        <td style="padding:8px;border:1px solid #e5e7eb;text-align:right;">$${item.price.toFixed(2)}</td>
-        <td style="padding:8px;border:1px solid #e5e7eb;text-align:right;">$${(item.price * item.quantity).toFixed(2)}</td>
+        <td style="padding:8px;border:1px solid #e5e7eb;text-align:right;">₹${item.price.toFixed(2)}</td>
+        <td style="padding:8px;border:1px solid #e5e7eb;text-align:right;">₹${(item.price * item.quantity).toFixed(2)}</td>
       </tr>
     `
     )
@@ -64,7 +64,7 @@ export const sendOrderConfirmationEmail = async ({ user, order }) => {
           </table>
           
           <div style="text-align:right;margin-top:16px;">
-            <p style="font-size:18px;font-weight:bold;color:#111827;">Total: $${order.totalPrice.toFixed(2)}</p>
+            <p style="font-size:18px;font-weight:bold;color:#111827;">Total: ₹${order.totalPrice.toFixed(2)}</p>
           </div>
 
           <h3 style="color:#111827;">Delivery Address</h3>

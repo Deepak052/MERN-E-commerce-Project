@@ -61,8 +61,8 @@ const CartItem = ({ item }) => {
           </button>
         </div>
 
-        <div className="text-lg font-bold text-white w-20 text-right">
-          ${(item.price * item.quantity).toFixed(2)}
+        <div className="text-lg font-bold text-white w-24 text-right">
+          ₹{(item.price * item.quantity).toFixed(2)}
         </div>
 
         <button

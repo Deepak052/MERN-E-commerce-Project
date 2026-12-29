@@ -30,7 +30,7 @@ const VendorDashboard = () => {
     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
     datasets: [
       {
-        label: 'Revenue ($)',
+        label: 'Revenue (₹)',
         data: [1200, 1900, 3000, 5000, 4800, 6000],
         borderColor: '#4F46E5', // Indigo-600
         backgroundColor: 'rgba(79, 70, 229, 0.1)',
@@ -164,7 +164,7 @@ const VendorDashboard = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
                 <p className="text-sm font-medium text-gray-500 mb-1">Total Sales</p>
-                <p className="text-3xl font-bold text-gray-900">$21,900.00</p>
+                <p className="text-3xl font-bold text-gray-900">₹21,900.00</p>
                 <div className="mt-4 flex items-center text-sm text-green-600">
                   <span className="bg-green-100 px-2 py-0.5 rounded-md font-medium">+12.5%</span>
                   <span className="ml-2 text-gray-400">from last month</span>
@@ -220,7 +220,7 @@ const VendorDashboard = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4 text-gray-900 font-medium">$299.99</td>
+                    <td className="p-4 text-gray-900 font-medium">₹299.99</td>
                     <td className="p-4 text-gray-600">45 in stock</td>
                     <td className="p-4">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -242,7 +242,7 @@ const VendorDashboard = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4 text-gray-900 font-medium">$149.99</td>
+                    <td className="p-4 text-gray-900 font-medium">₹149.99</td>
                     <td className="p-4 text-gray-600">12 in stock</td>
                     <td className="p-4">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">

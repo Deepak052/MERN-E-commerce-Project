@@ -47,7 +47,7 @@ const AdminOverview = ({ orders, products, users }) => {
       labels: Object.keys(revenueByDate),
       datasets: [
         {
-          label: 'Revenue Tracker ($)',
+          label: 'Revenue Tracker (₹)',
           data: Object.values(revenueByDate),
           borderColor: '#2563eb', // blue-600
           backgroundColor: 'rgba(37, 99, 235, 0.1)',
@@ -104,14 +104,14 @@ const AdminOverview = ({ orders, products, users }) => {
         displayColors: false,
         callbacks: {
           label: function(context) {
-            return '$' + context.parsed.y.toFixed(2);
+            return '₹' + context.parsed.y.toFixed(2);
           }
         }
       }
     },
     scales: {
       x: { grid: { color: '#f3f4f6', drawBorder: false }, ticks: { color: '#6b7280' } },
-      y: { grid: { color: '#f3f4f6', drawBorder: false }, ticks: { color: '#6b7280', callback: (value) => '$' + value } },
+      y: { grid: { color: '#f3f4f6', drawBorder: false }, ticks: { color: '#6b7280', callback: (value) => '₹' + value } },
     }
   };
 
@@ -125,7 +125,7 @@ const AdminOverview = ({ orders, products, users }) => {
           </div>
           <div>
             <p className="text-sm font-medium text-gray-500 mb-1">Total Revenue</p>
-            <h3 className="text-2xl font-bold text-gray-900">${totalRevenue.toFixed(2)}</h3>
+            <h3 className="text-2xl font-bold text-gray-900">₹{totalRevenue.toFixed(2)}</h3>
           </div>
         </div>
         <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex items-center gap-4">
@@ -178,7 +178,7 @@ const AdminOverview = ({ orders, products, users }) => {
                       <p className="text-sm font-medium text-gray-900 truncate">{prod.name}</p>
                       <p className="text-xs text-primary-600">{prod.qty} sold</p>
                     </div>
-                    <div className="text-sm font-bold text-gray-900 flex-shrink-0">${prod.revenue.toFixed(2)}</div>
+                    <div className="text-sm font-bold text-gray-900 flex-shrink-0">₹{prod.revenue.toFixed(2)}</div>
                   </div>
                 ))
               )}
@@ -190,7 +190,7 @@ const AdminOverview = ({ orders, products, users }) => {
           <div className="bg-gray-50 p-6 rounded-xl flex justify-between items-center border border-gray-100 hover:bg-gray-100 transition-colors">
             <div>
                <p className="text-gray-500 text-sm mb-1 font-medium tracking-wide uppercase">Average Order Value</p>
-               <h4 className="text-3xl font-black text-gray-900">${avgOrderValue.toFixed(2)}</h4>
+               <h4 className="text-3xl font-black text-gray-900">₹{avgOrderValue.toFixed(2)}</h4>
             </div>
             <div className="p-4 bg-indigo-50 text-indigo-600 rounded-2xl border border-indigo-100">
               <FiDollarSign className="w-8 h-8" />

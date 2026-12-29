@@ -167,7 +167,7 @@ export const checkoutOrder = asyncHandler(async (req, res) => {
 
     const gatewayOrder = await defaultPaymentGateway.createOrder({
       amount: Math.round(total * 100), // paisa
-      currency: settings?.currency || 'INR',
+      currency: 'INR',
       receipt: order._id.toString(),
     });
 

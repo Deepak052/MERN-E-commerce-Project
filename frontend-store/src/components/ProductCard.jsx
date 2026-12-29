@@ -70,7 +70,7 @@ const ProductCard = ({ product }) => {
         </div>
 
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-800/50">
-          <span className="text-xl font-bold text-white">${product.price.toFixed(2)}</span>
+          <span className="text-xl font-bold text-white">₹{product.price.toFixed(2)}</span>
           <button
             onClick={handleAddToCart}
             disabled={product.stock === 0}

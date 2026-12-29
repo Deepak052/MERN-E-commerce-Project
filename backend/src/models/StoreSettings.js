@@ -39,6 +39,7 @@ const storeSettingsSchema = new mongoose.Schema(
     },
     currency: {
       type: String,
+      enum: ['INR'],
       default: 'INR',
     },
     taxPercentage: {

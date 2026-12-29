@@ -9,8 +9,8 @@ const Cart = () => {
   const { user } = useSelector((state) => state.auth);
   
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const shipping = subtotal > 100 ? 0 : 15;
-  const tax = subtotal * 0.08;
+  const shipping = subtotal > 1500 ? 0 : 99;
+  const tax = Math.round(subtotal * 0.18);
   const total = subtotal + shipping + tax;
 
   if (items.length === 0) {
@@ -48,30 +48,30 @@ const Cart = () => {
             <div className="space-y-4 mb-6 text-sm">
               <div className="flex justify-between text-gray-400">
                 <span>Subtotal ({items.reduce((a, c) => a + c.quantity, 0)} items)</span>
-                <span className="text-gray-100 font-medium">${subtotal.toFixed(2)}</span>
+                <span className="text-gray-100 font-medium">₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-gray-400">
                 <span>Shipping</span>
                 {shipping === 0 ? (
                   <span className="text-green-400 font-medium mb-1">Free</span>
                 ) : (
-                  <span className="text-gray-100 font-medium">${shipping.toFixed(2)}</span>
+                  <span className="text-gray-100 font-medium">₹{shipping.toFixed(2)}</span>
                 )}
               </div>
               {shipping > 0 && (
                 <p className="text-xs text-primary-400 mt-0 pt-0 text-right">
-                  Add ${(100 - subtotal).toFixed(2)} more to get free shipping!
+                  Add ₹{(1500 - subtotal).toFixed(2)} more to get free shipping!
                 </p>
               )}
               <div className="flex justify-between text-gray-400">
-                <span>Estimated Tax (8%)</span>
-                <span className="text-gray-100 font-medium">${tax.toFixed(2)}</span>
+                <span>Estimated GST (18%)</span>
+                <span className="text-gray-100 font-medium">₹{tax.toFixed(2)}</span>
               </div>
             </div>
 
             <div className="border-t border-gray-800 pt-6 mb-8 flex justify-between items-center">
               <span className="text-lg font-bold text-white">Total</span>
-              <span className="text-2xl font-black text-white">${total.toFixed(2)}</span>
+              <span className="text-2xl font-black text-white">₹{total.toFixed(2)}</span>
             </div>
 
             <button

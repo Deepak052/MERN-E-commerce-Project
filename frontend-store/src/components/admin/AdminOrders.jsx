@@ -23,7 +23,7 @@ const AdminOrders = ({ orders, loading, handleUpdateOrderStatus }) => {
                   <td className="px-6 py-4 font-mono text-xs text-gray-500">{order._id.substring(18, 24)}</td>
                   <td className="px-6 py-4 font-medium text-gray-900">{order.user?.name || 'Unknown'}</td>
                   <td className="px-6 py-4 text-gray-500">{order.createdAt.substring(0, 10)}</td>
-                  <td className="px-6 py-4 font-medium text-gray-900">${order.totalPrice.toFixed(2)}</td>
+                  <td className="px-6 py-4 font-medium text-gray-900">₹{order.totalPrice.toFixed(2)}</td>
                   <td className="px-6 py-4">
                     {order.isPaid ? (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Paid</span>
