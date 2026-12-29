@@ -1,15 +1,13 @@
 import axios from 'axios';
 
-const rawBaseUrl = (
+const rawApiUrl = (
   import.meta.env.VITE_API_URL ||
   import.meta.env.VITE_BASE_URL ||
   'http://localhost:5000/api/v1'
-).replace(/\/+$/, '');
-const API_BASE_URL = /\/api\/v\d+$/.test(rawBaseUrl)
-  ? rawBaseUrl
-  : /\/api$/.test(rawBaseUrl)
-  ? `${rawBaseUrl}/v1`
-  : `${rawBaseUrl}/api/v1`;
+)
+  .trim()
+  .replace(/\/+$/, '');
+const API_BASE_URL = /\/api(\/v\d+)?$/.test(rawApiUrl) ? rawApiUrl : `${rawApiUrl}/api/v1`;
 
 const AUTH_ENDPOINTS = [
   '/auth/customer/login',

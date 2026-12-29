@@ -1,12 +1,14 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const rawBaseUrl = (
+const rawApiUrl = (
   import.meta.env.VITE_API_URL ||
   import.meta.env.VITE_BASE_URL ||
   'http://localhost:5000/api/v1'
-).replace(/\/+$/, '');
-const SERVER_ORIGIN = rawBaseUrl.replace(/\/api(\/v\d+)?$/, '');
+)
+  .trim()
+  .replace(/\/+$/, '');
+const SERVER_ORIGIN = rawApiUrl.replace(/\/api(\/v\d+)?$/, '');
 
 // Fetch the combined homepage layout (Banners + Categories)
 export const fetchHomeLayout = createAsyncThunk(
